@@ -1,6 +1,12 @@
 import { useMemo, useState } from 'react'
 import './App.css'
-import { compareAlphabets, getLocaleFeature, getLocaleOptions } from './localeData'
+import {
+  CLDR_RELEASE_DATE,
+  CLDR_VERSION,
+  compareAlphabets,
+  getLocaleFeature,
+  getLocaleOptions,
+} from './localeData'
 
 function App() {
   const localeOptions = useMemo(() => getLocaleOptions(), [])
@@ -62,7 +68,9 @@ function App() {
   return (
     <main className="app">
       <header className="page-header">
-        <h1>Locale Compare Tool (CLDR)</h1>
+        <h1>
+          Locale Compare Tool (CLDR {CLDR_VERSION}, {CLDR_RELEASE_DATE})
+        </h1>
         <p>
           Инструмент по данным Unicode TR35/CLDR: смотрите особенности любого языка и сравнивайте
           два языка, чтобы увидеть общее и различия.

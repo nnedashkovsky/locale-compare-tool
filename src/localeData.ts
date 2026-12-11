@@ -1,5 +1,10 @@
 import availableLocales from 'cldr-core/availableLocales.json'
 import coverageLevels from 'cldr-core/coverageLevels.json'
+import cldrCorePackage from 'cldr-core/package.json'
+
+export const CLDR_VERSION = cldrCorePackage.version
+// Release date of the CLDR version above (not in the package data): update together with cldr-core
+export const CLDR_RELEASE_DATE = '22.10.2026'
 import scriptMetadata from 'cldr-core/scriptMetadata.json'
 import plurals from 'cldr-core/supplemental/plurals.json'
 import weekData from 'cldr-core/supplemental/weekData.json'
