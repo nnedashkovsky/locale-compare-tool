@@ -12,11 +12,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "cldr-core": "^45.0.0",
-    "cldr-dates-modern": "^45.0.0",
-    "cldr-localenames-modern": "^45.0.0",
-    "cldr-misc-modern": "^45.0.0",
-    "cldr-numbers-modern": "^45.0.0",
+    "cldr-core": "^49.0.0",
+    "cldr-misc-full": "^49.0.0",
     "react": "^19.2.5",
     "react-dom": "^19.2.5"
   },

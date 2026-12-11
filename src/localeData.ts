@@ -1,4 +1,5 @@
 import availableLocales from 'cldr-core/availableLocales.json'
+import coverageLevels from 'cldr-core/coverageLevels.json'
 import scriptMetadata from 'cldr-core/scriptMetadata.json'
 import plurals from 'cldr-core/supplemental/plurals.json'
 import weekData from 'cldr-core/supplemental/weekData.json'
@@ -34,12 +35,16 @@ type ComparisonResult = {
   different: string[]
 }
 
-const modernLocales = (availableLocales as { availableLocales: { modern: string[] } }).availableLocales.modern
+// Since CLDR 46 availableLocales.modern is empty: take locales whose effective coverage is "modern"
+const effectiveCoverage = (coverageLevels as { effectiveCoverageLevels: Record<string, string> }).effectiveCoverageLevels
+const modernLocales = (availableLocales as { availableLocales: { full: string[] } }).availableLocales.full.filter(
+  (locale) => effectiveCoverage[locale] === 'modern',
+)
 const scriptMeta = (scriptMetadata as { scriptMetadata: Record<string, { rtl?: string }> }).scriptMetadata
 const pluralRules = (plurals as { supplemental: { 'plurals-type-cardinal': Record<string, Record<string, string>> } }).supplemental['plurals-type-cardinal']
 const weekMeta = (weekData as { supplemental: { weekData: { firstDay: WeekSection; weekendStart: WeekSection; weekendEnd: WeekSection } } }).supplemental.weekData
 const timeMeta = (timeData as { supplemental: { timeData: Record<string, { _preferred?: string }> } }).supplemental.timeData
-const characterFiles = import.meta.glob('../node_modules/cldr-misc-modern/main/*/characters.json', {
+const characterFiles = import.meta.glob('../node_modules/cldr-misc-full/main/*/characters.json', {
   eager: true,
 }) as Record<string, { main: Record<string, { characters?: { exemplarCharacters?: string } }> }>
 
@@ -133,7 +138,7 @@ function getAlphabetSymbols(languageTag: string): string[] {
   const candidateTags = [languageTag, languageTag.split('-')[0]].filter(Boolean)
 
   for (const tag of candidateTags) {
-    const key = `../node_modules/cldr-misc-modern/main/${tag}/characters.json`
+    const key = `../node_modules/cldr-misc-full/main/${tag}/characters.json`
     const file = characterFiles[key]
     if (!file) {
       continue
